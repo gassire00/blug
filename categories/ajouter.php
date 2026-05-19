@@ -1,33 +1,27 @@
 <?php
-error_reporting(E_ALL);
-ini_set('display_errors', 1);
-
 include("../config/db.php");
 
-// Vérifier si formulaire envoyé
 if(isset($_POST['submit'])){
 
-    // récupérer données
-    $code = $_POST['code'];
-    $label = $_POST['label'];
+    $code = trim($_POST['code'] ?? "");
+    $label = trim($_POST['label'] ?? "");
 
-    // test affichage
-    echo "Code: $code <br>";
-    echo "Label: $label <br>";
-
-    // requête SQL
-    $sql = "INSERT INTO categories (code, label)
-            VALUES ('$code', '$label')";
-
-    if($conn->query($sql)){
-        echo "Insertion réussie ✅";
-        header("Location: index.php");
-    } else {
-        echo "Erreur: " . $conn->error;
+    if(empty($code) || empty($label)){
+        echo "❌ Tous les champs sont obligatoires";
+        exit;
     }
+
+    if(preg_match('/[0-9]/', $label)){
+        echo "❌ Pas de chiffres dans le label";
+        exit;
+    }
+
+    $conn->query("INSERT INTO categories(code, label) VALUES('$code', '$label')");
+
+    header("Location: index.php");
+    exit;
 }
 ?>
-
 
    <nav class="navbar navbar-dark mb-4">
   <div class="container-fluid">
