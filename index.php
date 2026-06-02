@@ -1,13 +1,13 @@
 <?php
 include("config/db.php");
 
+// ✅ Définir la variable search pour éviter l'erreur
+$search = $_GET['search'] ?? '';
+
 // 📊 Statistiques
 $nbProduits = $conn->query("SELECT COUNT(*) as total FROM produits")->fetch_assoc()['total'];
 $nbCategories = $conn->query("SELECT COUNT(*) as total FROM categories")->fetch_assoc()['total'];
 ?>
-<?php if($search != ''): ?>
-    <p>Résultat pour : <strong><?= $search ?></strong></p>
-<?php endif; ?>
 
 <!DOCTYPE html>
 <html>
@@ -45,47 +45,6 @@ body {
     border-radius: 30px;
 }
 </style>
-<style>
-body {
-    background: #f5f7fb;
-    font-family: Arial, sans-serif;
-}
-
-/* NAVBAR moderne */
-.navbar {
-    background: linear-gradient(90deg, #1e3c72, #2a5298);
-    padding: 12px;
-}
-
-.navbar a {
-    margin-left: 10px;
-}
-
-/* TITRE */
-.title {
-    font-weight: bold;
-    margin: 30px 0;
-    color: #333;
-}
-
-/* CARDS MODERNES */
-.card-custom {
-    border: none;
-    border-radius: 20px;
-    transition: 0.3s;
-    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-}
-
-.card-custom:hover {
-    transform: translateY(-10px);
-}
-
-/* ICONS */
-.icon-box {
-    font-size: 40px;
-    margin-bottom: 10px;
-}
-</style>
 
 </head>
 
@@ -101,35 +60,45 @@ body {
     </div>
 </nav>
 
+<div class="container mt-5">
 
+<h2 class="text-center mb-4">📊 Tableau de bord</h2>
 
-    <div class="container mt-5">
+<!-- 🔍 Barre de recherche -->
+<form method="GET" class="d-flex justify-content-center mb-4">
+    <input type="text" name="search" class="form-control w-50 me-2"
+           placeholder="Rechercher..."
+           value="<?= htmlspecialchars($search) ?>">
+    <button class="btn btn-light">🔍</button>
+</form>
 
-<h2 class="text-center title">📊 Tableau de bord Supermarché</h2>
+<?php if($search != ''): ?>
+    <p class="text-center">Résultat pour : <strong><?= htmlspecialchars($search) ?></strong></p>
+<?php endif; ?>
 
-<div class="row mt-4">
+<div class="row">
 
+    <!-- Produits -->
     <div class="col-md-6 mb-4">
-        <div class="card card-custom text-center p-4">
-            <div class="icon-box text-primary">📦</div>
+        <div class="card shadow p-4 text-center bg-white text-dark">
+            <i class="fa fa-box fa-3x text-primary mb-3"></i>
             <h4>Produits</h4>
             <h1><?= $nbProduits ?></h1>
-            <a href="produits/index.php" class="btn btn-primary mt-3 px-4">Voir</a>
+            <a href="produits/index.php" class="btn btn-primary btn-custom mt-3">Voir</a>
         </div>
     </div>
 
+    <!-- Catégories -->
     <div class="col-md-6 mb-4">
-        <div class="card card-custom text-center p-4">
-            <div class="icon-box text-success">📁</div>
+        <div class="card shadow p-4 text-center bg-white text-dark">
+            <i class="fa fa-folder fa-3x text-success mb-3"></i>
             <h4>Catégories</h4>
             <h1><?= $nbCategories ?></h1>
-            <a href="categories/index.php" class="btn btn-success mt-3 px-4">Voir</a>
+            <a href="categories/index.php" class="btn btn-success btn-custom mt-3">Voir</a>
         </div>
     </div>
 
 </div>
-
-
 
 </div>
 
